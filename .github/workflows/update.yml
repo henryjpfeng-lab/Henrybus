@@ -1,0 +1,57 @@
+name: Update Bus ETAs
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch HK Bus ETAs
+        run: |
+          python3 - << 'EOF'
+          import json, urllib.request
+
+          def get(url):
+              try:
+                  req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+                  with urllib.request.urlopen(req, timeout=12) as r:
+                      return json.loads(r.read().decode())
+              except Exception:
+                  return {}
+
+          out = {"kmb": [], "gmb28s": [], "gmb806": {}, "nlb": []}
+          stops = get("https://etabus.gov.hk").get("data", [])
+          kmb_ids = [s["stop"] for s in stops if "PA203" in s.get("name_en", "").upper()] or ["BFA3460955AC820C", "5889598629587A14"]
+          for sid in kmb_ids:
+              out["kmb"].extend(get(f"https://etabus.gov.hk-eta/{sid}").get("data", []))
+
+          out["gmb28s"] = get("https://etagmb.gov.hk").get("data", {}).get("eta", [])
+
+          for code in ["806A", "806B", "806C"]:
+              out["gmb806"][code] = []
+              for r in get(f"https://etagmb.gov.hk{code}").get("data", []):
+                  rid = r["route_id"]
+                  for seq in:
+                      for st in get(f"https://etagmb.gov.hk{rid}/{seq}").get("data", {}).get("route_stops", []):
+                          if "PROVIDENCE BAY" in st.get("name_en", "").upper():
+                              etas = get(f"https://etagmb.gov.hk{rid}/{seq}/{st['stop_seq']}").get("data", {}).get("eta", [])
+                              out["gmb806"][code].extend(etas)
+
+          nlb_stops = get("https://data.gov.hk").get("stops", [])
+          nlb_id = next((s["stopId"] for s in nlb_stops if "PAK SHEK KOK" in s.get("stopName_e", "").upper()), None)
+          if nlb_id:
+              out["nlb"] = get(f"https://data.gov.hk{nlb_id}&language=en").get("estimatedArrivals", [])
+
+          with open("eta.json", "w") as f:
+              json.dump(out, f)
+          EOF
+      - name: Commit eta.json
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add eta.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update ETAs" && git push)
