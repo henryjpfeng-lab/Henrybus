@@ -11,42 +11,36 @@
   html, body { background: #000; color: #fff; height: 100%; width: 100%; overflow: hidden; }
   body { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; padding: 12px; }
   .clock-widget { width: 100%; height: 25vh; background: #1c1c1e; border: 1px solid #2c2c2e; border-radius: 20px; padding: 8px 14px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: center; justify-content: center; -webkit-align-items: center; align-items: center; margin-bottom: 10px; -webkit-flex-shrink: 0; flex-shrink: 0; }
-  .hk-clock { font-size: 14vh; font-weight: 800; line-height: 0.95; letter-spacing: -2px; }
-  .hk-clock .sec { font-size: 6vh; font-weight: 600; color: #98989d; }
-  .hk-date-row { font-size: 1.05rem; font-weight: 600; color: #cbd5e1; margin-top: 6px; }
-  .weather-widget { width: 100%; background: #1e3a8a; background: -webkit-linear-gradient(315deg, #1d4ed8 0%, #1e3a8a 65%, #172554 100%); background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 65%, #172554 100%); border: 1px solid #3b82f6; border-radius: 20px; padding: 10px 16px; margin-bottom: 10px; -webkit-flex-shrink: 0; flex-shrink: 0; }
-  .weather-top { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: flex-start; align-items: flex-start; }
-  .loc-name { font-size: 0.95rem; font-weight: 700; color: #dbeafe; }
-  .curr-temp { font-size: 2.5rem; font-weight: 700; line-height: 1.05; }
-  .weather-right-info { text-align: right; }
-  .curr-meta { font-size: 0.88rem; color: #e0f2fe; font-weight: 500; margin-top: 2px; }
-  .warn-badge { display: inline-block; background: #dc2626; color: #fff; padding: 2px 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; margin-left: 4px; }
-  .forecast-3day { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.25); display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; text-align: center; }
-  .fc-day { width: 32%; background: rgba(255,255,255,0.14); border-radius: 12px; padding: 5px 6px; }
-  .fc-name { font-size: 0.82rem; font-weight: 700; color: #bfdbfe; }
-  .fc-temp { font-size: 0.95rem; font-weight: 700; margin: 2px 0; }
-  .fc-desc { font-size: 0.72rem; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hk-clock { font-size: 14.5vh; font-weight: 800; line-height: 0.95; letter-spacing: -2px; }
+  .hk-clock .sec { font-size: 6.2vh; font-weight: 600; color: #98989d; }
+  .hk-date-row { font-size: 1.1rem; font-weight: 600; color: #cbd5e1; margin-top: 6px; }
+  .weather-widget { width: 100%; background: #1e3a8a; background: -webkit-linear-gradient(315deg, #1d4ed8 0%, #1e3a8a 65%, #172554 100%); background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 65%, #172554 100%); border: 1px solid #3b82f6; border-radius: 20px; padding: 10px 18px; margin-bottom: 10px; -webkit-flex-shrink: 0; flex-shrink: 0; display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: center; align-items: center; }
+  .loc-name { font-size: 1rem; font-weight: 700; color: #dbeafe; }
+  .curr-temp { font-size: 2.7rem; font-weight: 800; line-height: 1.05; }
+  .weather-right { text-align: right; }
+  .curr-meta { font-size: 0.95rem; color: #e0f2fe; font-weight: 600; margin-top: 4px; }
+  .warn-badge { display: inline-block; background: #dc2626; color: #fff; padding: 3px 9px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; margin-left: 4px; }
   .transit-section { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; min-height: 0; }
   .transit-header { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: center; align-items: center; padding: 0 4px 6px 4px; }
-  .transit-title { font-size: 0.8rem; font-weight: 700; color: #98989d; text-transform: uppercase; letter-spacing: 0.8px; }
-  .update-time { font-size: 0.75rem; color: #98989d; }
+  .transit-title { font-size: 0.85rem; font-weight: 700; color: #98989d; text-transform: uppercase; letter-spacing: 0.8px; }
+  .update-time { font-size: 0.78rem; color: #98989d; }
   .bus-grid { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-content: space-between; align-content: space-between; }
-  .bus-widget { width: 49%; height: 23.5%; background: #1c1c1e; border: 1px solid #2c2c2e; border-radius: 18px; padding: 8px 14px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: space-between; justify-content: space-between; }
+  .bus-widget { width: 49%; height: 23.5%; background: #1c1c1e; border: 1px solid #2c2c2e; border-radius: 18px; padding: 10px 16px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: space-between; justify-content: space-between; }
   @-webkit-keyframes widgetPulse { 0%, 100% { border-color: #facc15; background-color: #1c1c1e; } 50% { border-color: #fde047; background-color: #332b00; } }
   @keyframes widgetPulse { 0%, 100% { border-color: #facc15; background-color: #1c1c1e; } 50% { border-color: #fde047; background-color: #332b00; } }
   .bus-widget.flashing-soon { border: 2px solid #facc15; -webkit-animation: widgetPulse 1.1s infinite ease-in-out; animation: widgetPulse 1.1s infinite ease-in-out; }
   .bw-top { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; }
-  .route-pill { padding: 3px 9px; border-radius: 8px; font-size: 1.1rem; font-weight: 800; color: #fff; }
+  .route-pill { padding: 4px 10px; border-radius: 9px; font-size: 1.25rem; font-weight: 800; color: #fff; }
   .op-kmb { background: #ff3b30; }
   .op-gmb { background: #34c759; color: #052e16; }
   .op-nlb { background: #ff9f0a; color: #451a03; }
-  .bw-dest { font-size: 0.9rem; font-weight: 700; color: #e5e7eb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 65%; text-align: right; }
+  .bw-dest { font-size: 1rem; font-weight: 700; color: #e5e7eb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 65%; text-align: right; }
   .bw-bottom { display: -webkit-flex; display: flex; -webkit-align-items: baseline; align-items: baseline; -webkit-justify-content: space-between; justify-content: space-between; }
-  .bw-min { font-size: 1.75rem; font-weight: 800; line-height: 1; color: #38bdf8; }
-  .bw-unit { font-size: 0.8rem; font-weight: 600; color: #cbd5e1; margin-left: 3px; }
-  .bw-clock { font-size: 0.85rem; font-weight: 600; color: #98989d; margin-left: 5px; }
-  .bw-next { font-size: 0.82rem; color: #98989d; font-weight: 600; margin-left: 6px; }
-  .bw-off { font-size: 0.85rem; color: #98989d; font-style: italic; }
+  .bw-min { font-size: 2.1rem; font-weight: 800; line-height: 1; color: #38bdf8; }
+  .bw-unit { font-size: 0.9rem; font-weight: 600; color: #cbd5e1; margin-left: 3px; }
+  .bw-clock { font-size: 0.95rem; font-weight: 600; color: #98989d; margin-left: 6px; }
+  .bw-next { font-size: 0.9rem; color: #98989d; font-weight: 600; margin-left: 6px; }
+  .bw-off { font-size: 0.95rem; color: #98989d; font-style: italic; }
 </style>
 </head>
 <body>
@@ -55,15 +49,8 @@
     <div class="hk-date-row" id="hk-date">Hong Kong • Providence Bay</div>
   </div>
   <div class="weather-widget">
-    <div class="weather-top">
-      <div><div class="loc-name" id="hk-station">Hong Kong Science Park / Tai Po</div><div class="curr-temp" id="hk-temp">--°</div></div>
-      <div class="weather-right-info"><div id="hk-warnings"></div><div class="curr-meta" id="hk-humidity">Humidity: --%</div></div>
-    </div>
-    <div class="forecast-3day" id="hk-forecast">
-      <div class="fc-day"><div class="fc-name">Day 1</div><div class="fc-temp">--° / --°</div><div class="fc-desc">Loading...</div></div>
-      <div class="fc-day"><div class="fc-name">Day 2</div><div class="fc-temp">--° / --°</div><div class="fc-desc">Loading...</div></div>
-      <div class="fc-day"><div class="fc-name">Day 3</div><div class="fc-temp">--° / --°</div><div class="fc-desc">Loading...</div></div>
-    </div>
+    <div><div class="loc-name" id="hk-station">Hong Kong • Tai Po</div><div class="curr-temp" id="hk-temp">--°</div></div>
+    <div class="weather-right"><div id="hk-warnings"></div><div class="curr-meta" id="hk-humidity">Humidity: --%</div></div>
   </div>
   <div class="transit-section">
     <div class="transit-header"><div class="transit-title">Live Departures • Flashes &le; 10 min</div><div class="update-time" id="last-updated">Updating...</div></div>
@@ -90,6 +77,15 @@ function updateWeather() {
   httpGet("https://weather.gov.hk", function(d) {
     var st = null;
     if (d.temperature && d.temperature.data) {
+ var W_URL = "https://" + "data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=en";
+var KMB_BASE = "https://" + "data.etabus.gov.hk/v1/transport/kmb/";
+var GMB_BASE = "https://" + "data.etagmb.gov.hk/";
+var NLB_BASE = "https://" + "rt.data.gov.hk/v2/transport/nlb/stop.php?action=";
+
+function updateWeather() {
+  httpGet(W_URL, function(d) {
+    var st = null;
+    if (d.temperature && d.temperature.data) {
       for (var i = 0; i < d.temperature.data.length; i++) {
         var it = getAt(d.temperature.data, i);
         if (it.place === "Pak Shek Kok") { st = it; break; }
@@ -103,13 +99,6 @@ function updateWeather() {
     var wDiv = document.getElementById("hk-warnings"); wDiv.innerHTML = "";
     if (d.warningMessage && d.warningMessage.length > 0) {
       for (var w = 0; w < d.warningMessage.length; w++) { var sp = document.createElement("span"); sp.className = "warn-badge"; sp.textContent = getAt(d.warningMessage, w); wDiv.appendChild(sp); }
-    }
-  });
-  httpGet("https://weather.gov.hk", function(fd) {
-    if (fd.weatherForecast && fd.weatherForecast.length >= 3) {
-      var h = "";
-      for (var i = 0; i < 3; i++) { var day = getAt(fd.weatherForecast, i); h += '<div class="fc-day"><div class="fc-name">' + day.week.slice(0, 3) + '</div><div class="fc-temp">' + day.forecastMintemp.value + '° / ' + day.forecastMaxtemp.value + '°</div><div class="fc-desc">' + day.forecastWeather + '</div></div>'; }
-      document.getElementById("hk-forecast").innerHTML = h;
     }
   });
 }
@@ -139,23 +128,36 @@ function sortAndRender() {
   document.getElementById("last-updated").textContent = "Updated " + pad2(hk.getHours()) + ":" + pad2(hk.getMinutes()) + ":" + pad2(hk.getSeconds());
 }
 function initStops() {
-  httpGet("https://etabus.gov.hk", function(j) {
+  httpGet(KMB_BASE + "stop", function(j) {
     if (j.data) { for (var i = 0; i < j.data.length; i++) { var s = getAt(j.data, i); if (s.name_en && s.name_en.toUpperCase().indexOf("PA203") !== -1) kmbIds.push(s.stop); } }
-    if (kmbIds.length === 0) { httpGet("https://etabus.gov.hk", function(j2) { if (j2.data) { for (var k = 0; k < j2.data.length; k++) { var x = getAt(j2.data, k); if (String(x.seq) === "17") kmbIds.push(x.stop); } } updateETAs(); }); } else { updateETAs(); }
+    if (kmbIds.length === 0) { httpGet(KMB_BASE + "route-stop/272X/outbound/1", function(j2) { if (j2.data) { for (var k = 0; k < j2.data.length; k++) { var x = getAt(j2.data, k); if (String(x.seq) === "17") kmbIds.push(x.stop); } } updateETAs(); }); } else { updateETAs(); }
   });
-  httpGet("https://data.gov.hk", function(nj) { if (nj.stops) { for (var i = 0; i < nj.stops.length; i++) { var so = getAt(nj.stops, i); if (so.stopName_e && so.stopName_e.toUpperCase().indexOf("PAK SHEK KOK") !== -1) { nlbId = so.stopId; break; } } } });
+  httpGet(NLB_BASE + "list&routeId=117", function(nj) { if (nj.stops) { for (var i = 0; i < nj.stops.length; i++) { var so = getAt(nj.stops, i); if (so.stopName_e && so.stopName_e.toUpperCase().indexOf("PAK SHEK KOK") !== -1) { nlbId = so.stopId; break; } } } });
   var codes = new Array("806A", "806B", "806C");
-  for (var c = 0; c < codes.length; c++) { (function(code) { httpGet("https://etagmb.gov.hk" + code, function(gj) { if (gj.data) { for (var j = 0; j < gj.data.length; j++) { (function(rid) { for (var seq = 1; seq <= 2; seq++) { (function(rseq) { httpGet("https://etagmb.gov.hk" + rid + "/" + rseq, function(sj) { if (sj.data && sj.data.route_stops) { for (var m = 0; m < sj.data.route_stops.length; m++) { var fs = getAt(sj.data.route_stops, m); if (fs.name_en && fs.name_en.toUpperCase().indexOf("PROVIDENCE BAY") !== -1) gmbList.push({ code: code, rid: rid, rseq: rseq, sseq: fs.stop_seq }); } } }); })(seq); } })(getAt(gj.data, j).route_id); } } }); })(getAt(codes, c)); }
+  for (var c = 0; c < codes.length; c++) { (function(code) { httpGet(GMB_BASE + "route/NT/" + code, function(gj) { if (gj.data) { for (var j = 0; j < gj.data.length; j++) { (function(rid) { for (var seq = 1; seq <= 2; seq++) { (function(rseq) { httpGet(GMB_BASE + "route-stop/" + rid + "/" + rseq, function(sj) { if (sj.data && sj.data.route_stops) { for (var m = 0; m < sj.data.route_stops.length; m++) { var fs = getAt(sj.data.route_stops, m); if (fs.name_en && fs.name_en.toUpperCase().indexOf("PROVIDENCE BAY") !== -1) gmbList.push({ code: code, rid: rid, rseq: rseq, sseq: fs.stop_seq }); } } }); })(seq); } })(getAt(gj.data, j).route_id); } } }); })(getAt(codes, c)); }
 }
-function updateETAs() {
+ function updateETAs() {
   for (var r = 0; r < etaStore.length; r++) getAt(etaStore, r).list = new Array();
-  for (var i = 0; i < kmbIds.length; i++) { httpGet("https://etabus.gov.hk-eta/" + getAt(kmbIds, i), function(j) { if (j.data) { for (var x = 0; x < j.data.length; x++) { var it = getAt(j.data, x); if ((it.route === "272X" || it.route === "74D" || it.route === "900") && it.eta) { var o = parseIso(it.eta); if (o) getList(it.route).push(o); } } sortAndRender(); } }); }
-  httpGet("https://etagmb.gov.hk", function(j28) { if (j28.data && j28.data.eta) { for (var x = 0; x < j28.data.eta.length; x++) { var it = getAt(j28.data.eta, x); if (typeof it.diff === "number" && it.diff >= 0) getList("28S").push({ mins: it.diff, clock: fmtClock(it.diff) }); } sortAndRender(); } });
-  for (var k = 0; k < gmbList.length; k++) { (function(t) { httpGet("https://etagmb.gov.hk" + t.rid + "/" + t.rseq + "/" + t.sseq, function(gj) { if (gj.data && gj.data.eta) { for (var x = 0; x < gj.data.eta.length; x++) { var it = getAt(gj.data.eta, x); if (typeof it.diff === "number" && it.diff >= 0) getList(t.code).push({ mins: it.diff, clock: fmtClock(it.diff) }); } sortAndRender(); } }); })(getAt(gmbList, k)); }
-  if (nlbId) { httpGet("https://data.gov.hk" + nlbId + "&language=en", function(nj) { if (nj.estimatedArrivals) { for (var x = 0; x < nj.estimatedArrivals.length; x++) { var it = getAt(nj.estimatedArrivals, x); var o = parseIso(it.estimatedArrivalTime); if (o) getList("B12").push(o); } sortAndRender(); } }); }
+  for (var i = 0; i < kmbIds.length; i++) { httpGet(KMB_BASE + "stop-eta/" + getAt(kmbIds, i), function(j) { if (j.data) { for (var x = 0; x < j.data.length; x++) { var it = getAt(j.data, x); if ((it.route === "272X" || it.route === "74D" || it.route === "900") && it.eta) { var o = parseIso(it.eta); if (o) getList(it.route).push(o); } } sortAndRender(); } }); }
+  httpGet(GMB_BASE + "eta/route-stop/2010076/2", function(j28) { if (j28.data && j28.data.eta) { for (var x = 0; x < j28.data.eta.length; x++) { var it = getAt(j28.data.eta, x); if (typeof it.diff === "number" && it.diff >= 0) getList("28S").push({ mins: it.diff, clock: fmtClock(it.diff) }); } sortAndRender(); } });
+  for (var k = 0; k < gmbList.length; k++) { (function(t) { httpGet(GMB_BASE + "eta/route-stop/" + t.rid + "/" + t.rseq + "/" + t.sseq, function(gj) { if (gj.data && gj.data.eta) { for (var x = 0; x < gj.data.eta.length; x++) { var it = getAt(gj.data.eta, x); if (typeof it.diff === "number" && it.diff >= 0) getList(t.code).push({ mins: it.diff, clock: fmtClock(it.diff) }); } sortAndRender(); } }); })(getAt(gmbList, k)); }
+  if (nlbId) { httpGet(NLB_BASE + "estimatedArrivals&routeId=117&stopId=" + nlbId + "&language=en", function(nj) { if (nj.estimatedArrivals) { for (var x = 0; x < nj.estimatedArrivals.length; x++) { var it = getAt(nj.estimatedArrivals, x); var o = parseIso(it.estimatedArrivalTime); if (o) getList("B12").push(o); } sortAndRender(); } }); }
   sortAndRender();
 }
 renderAll(); initStops(); setTimeout(updateETAs, 2000); setInterval(updateETAs, 30000);
+</script>
+</body>
+</html>
+    
+function updateETAs() {
+  for (var r = 0; r < etaStore.length; r++) getAt(etaStore, r).list = new Array();
+  for (var i = 0; i < kmbIds.length; i++) { httpGet(KMB_BASE + "stop-eta/" + getAt(kmbIds, i), function(j) { if (j.data) { for (var x = 0; x < j.data.length; x++) { var it = getAt(j.data, x); if ((it.route === "272X" || it.route === "74D" || it.route === "900") && it.eta) { var o = parseIso(it.eta); if (o) getList(it.route).push(o); } } sortAndRender(); } }); }
+  httpGet(GMB_BASE + "eta/route-stop/2010076/2", function(j28) { if (j28.data && j28.data.eta) { for (var x = 0; x < j28.data.eta.length; x++) { var it = getAt(j28.data.eta, x); if (typeof it.diff === "number" && it.diff >= 0) getList("28S").push({ mins: it.diff, clock: fmtClock(it.diff) }); } sortAndRender(); } });
+  for (var k = 0; k < gmbList.length; k++) { (function(t) { httpGet(GMB_BASE + "eta/route-stop/" + t.rid + "/" + t.rseq + "/" + t.sseq, function(gj) { if (gj.data && gj.data.eta) { for (var x = 0; x < gj.data.eta.length; x++) { var it = getAt(gj.data.eta, x); if (typeof it.diff === "number" && it.diff >= 0) getList(t.code).push({ mins: it.diff, clock: fmtClock(it.diff) }); } sortAndRender(); } }); })(getAt(gmbList, k)); }
+  if (nlbId) { httpGet(NLB_BASE + "estimatedArrivals&routeId=117&stopId=" + nlbId + "&language=en", function(nj) { if (nj.estimatedArrivals) { for (var x = 0; x < nj.estimatedArrivals.length; x++) { var it = getAt(nj.estimatedArrivals, x); var o = parseIso(it.estimatedArrivalTime); if (o) getList("B12").push(o); } sortAndRender(); } }); }
+  sortAndRender();
+
+    
 </script>
 </body>
 </html>
