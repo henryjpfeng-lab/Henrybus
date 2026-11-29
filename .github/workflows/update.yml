@@ -23,28 +23,33 @@ jobs:
               except Exception:
                   return {}
 
+         
+          KMB = "https://" + "data.etabus.gov.hk/v1/transport/kmb"
+          GMB = "https://" + "data.etagmb.gov.hk"
+          NLB = "https://" + "rt.data.gov.hk/v2/transport/nlb/stop.php"
+
           out = {"kmb": [], "gmb28s": [], "gmb806": {}, "nlb": []}
-          stops = get("https://etabus.gov.hk").get("data", [])
+          stops = get(f"{KMB}/stop").get("data", [])
           kmb_ids = [s["stop"] for s in stops if "PA203" in s.get("name_en", "").upper()] or ["BFA3460955AC820C", "5889598629587A14"]
           for sid in kmb_ids:
-              out["kmb"].extend(get(f"https://etabus.gov.hk-eta/{sid}").get("data", []))
+              out["kmb"].extend(get(f"{KMB}/stop-eta/{sid}").get("data", []))
 
-          out["gmb28s"] = get("https://etagmb.gov.hk").get("data", {}).get("eta", [])
+          out["gmb28s"] = get(f"{GMB}/eta/route-stop/2010076/2").get("data", {}).get("eta", [])
 
           for code in ["806A", "806B", "806C"]:
               out["gmb806"][code] = []
-              for r in get(f"https://etagmb.gov.hk{code}").get("data", []):
+              for r in get(f"{GMB}/route/NT/{code}").get("data", []):
                   rid = r["route_id"]
-                  for seq in:
-                      for st in get(f"https://etagmb.gov.hk{rid}/{seq}").get("data", {}).get("route_stops", []):
+                  for seq in range(1, 3):
+                      for st in get(f"{GMB}/route-stop/{rid}/{seq}").get("data", {}).get("route_stops", []):
                           if "PROVIDENCE BAY" in st.get("name_en", "").upper():
-                              etas = get(f"https://etagmb.gov.hk{rid}/{seq}/{st['stop_seq']}").get("data", {}).get("eta", [])
+                              etas = get(f"{GMB}/eta/route-stop/{rid}/{seq}/{st['stop_seq']}").get("data", {}).get("eta", [])
                               out["gmb806"][code].extend(etas)
 
-          nlb_stops = get("https://data.gov.hk").get("stops", [])
+          nlb_stops = get(f"{NLB}?action=list&routeId=117").get("stops", [])
           nlb_id = next((s["stopId"] for s in nlb_stops if "PAK SHEK KOK" in s.get("stopName_e", "").upper()), None)
           if nlb_id:
-              out["nlb"] = get(f"https://data.gov.hk{nlb_id}&language=en").get("estimatedArrivals", [])
+              out["nlb"] = get(f"{NLB}?action=estimatedArrivals&routeId=117&stopId={nlb_id}&language=en").get("estimatedArrivals", [])
 
           with open("eta.json", "w") as f:
               json.dump(out, f)
