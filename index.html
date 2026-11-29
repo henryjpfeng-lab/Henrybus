@@ -115,6 +115,15 @@ function renderAll() {
   document.getElementById("bus-grid").innerHTML = html;
 }
 function sortAndRender() {
+  for (var i = 0; i < etaStore.length; i++) {
+    var e = getAt(etaStore, i), arr = e.list.slice().sort(function(a, b) { return a.mins - b.mins; }), u = new Array();
+    for (var j = 0; j < arr.length; j++) { var it = getAt(arr, j), dup = false; for (var k = 0; k < u.length; k++) { if (getAt(u, k).mins === it.mins) { dup = true; break; } } if (!dup) u.push(it); }
+    e.list = u;
+  }
+  renderAll(); var hk = getHkDate();
+  document.getElementById("last-updated").textContent = "Updated " + pad2(hk.getHours()) + ":" + pad2(hk.getMinutes()) + ":" + pad2(hk.getSeconds());
+}
+
 function initStops() {
   kmbIds = new Array("BFA3460955AC820C", "5889598629587A14");
   httpGet(KMB_BASE + "stop", function(j) {
