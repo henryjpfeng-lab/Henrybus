@@ -111,7 +111,7 @@ function renderAll() {
     var r = getAt(routes, i), l = getList(r.key), f = getAt(l, 0), s = getAt(l, 1), fl = (f && f.mins <= 10) ? " flashing-soon" : "";
     var bot = !f ? '<div class="bw-off">No scheduled service</div>' : '<div><span class="bw-min">' + (f.mins === 0 ? "Arr" : f.mins) + '</span><span class="bw-unit">' + (f.mins === 0 ? "" : "min") + '</span><span class="bw-clock">' + f.clock + '</span></div>' + (s ? '<div class="bw-next">then ' + s.mins + 'm</div>' : '');
     html += '<div class="bus-widget' + fl + '"><div class="bw-top"><div class="route-pill ' + r.op + '">' + r.key + '</div><div class="bw-dest">' + r.dest + '</div></div><div class="bw-bottom">' + bot + '</div></div>';
-  }
+      html += '<div class="bus-widget' + fl + '"><div class="bw-top"><div class="route-pill ' + r.op + '">' + r.key + '</div><div class="bw-dest">' + r.dest + '</div></div><div class="bw-bottom">' + bot + '</div></div>';
   document.getElementById("bus-grid").innerHTML = html;
 }
 function sortAndRender() {
