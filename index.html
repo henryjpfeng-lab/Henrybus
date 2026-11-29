@@ -110,10 +110,40 @@ function renderAll() {
   for (var i = 0; i < routes.length; i++) {
     var r = getAt(routes, i), l = getList(r.key), f = getAt(l, 0), s = getAt(l, 1), fl = (f && f.mins <= 10) ? " flashing-soon" : "";
     var bot = !f ? '<div class="bw-off">No scheduled service</div>' : '<div><span class="bw-min">' + (f.mins === 0 ? "Arr" : f.mins) + '</span><span class="bw-unit">' + (f.mins === 0 ? "" : "min") + '</span><span class="bw-clock">' + f.clock + '</span></div>' + (s ? '<div class="bw-next">then ' + s.mins + 'm</div>' : '');
+    var routes = new Array(
+  { key: "272X", op: "op-kmb", dest: "Mong Kok East" },
+  { key: "74D",  op: "op-kmb", dest: "Kwun Tong Ferry" },
+  { key: "900",  op: "op-kmb", dest: "Wan Chai" },
+  { key: "28S",  op: "op-gmb", dest: "Sha Tin" },
+  { key: "B12",  op: "op-nlb", dest: "Huanggang Port" },
+  { key: "806A", op: "op-gmb", dest: "Wan Tau Tong / ST" },
+  { key: "806B", op: "op-gmb", dest: "Wan Tau Tong / SM" },
+  { key: "806C", op: "op-gmb", dest: "Wan Tau Tong" }
+);
+var etaStore = new Array(
+  { key: "272X", list: new Array() },
+  { key: "74D",  list: new Array() },
+  { key: "900",  list: new Array() },
+  { key: "28S",  list: new Array() },
+  { key: "B12",  list: new Array() },
+  { key: "806A", list: new Array() },
+  { key: "806B", list: new Array() },
+  { key: "806C", list: new Array() }
+ );
+function getList(k) { for (var i = 0; i < etaStore.length; i++) { var e = getAt(etaStore, i); if (e.key === k) return e.list; } return new Array(); }
+function fmtClock(m) { var f = new Date(getHkDate().getTime() + m * 60000); return pad2(f.getHours()) + ":" + pad2(f.getMinutes()); }
+function parseIso(iso) { if (!iso) return null; var t = new Date(iso); if (isNaN(t.getTime())) return null; var diff = Math.round((t.getTime() - (new Date()).getTime()) / 60000); if (diff < -1) return null; var m = Math.max(0, diff); return { mins: m, clock: fmtClock(m) }; }
+function renderAll() {
+  var html = "";
+  for (var i = 0; i < routes.length; i++) {
+    var r = getAt(routes, i), l = getList(r.key), f = getAt(l, 0), s = getAt(l, 1), fl = (f && f.mins <= 10) ? " flashing-soon" : "";
+    var bot = !f ? '<div class="bw-off">No scheduled service</div>' : '<div><span class="bw-min">' + (f.mins === 0 ? "Arr" : f.mins) + '</span><span class="bw-unit">' + (f.mins === 0 ? "" : "min") + '</span><span class="bw-clock">' + f.clock + '</span></div>' + (s ? '<div class="bw-next">then ' + s.mins + 'm</div>' : '');
     html += '<div class="bus-widget' + fl + '"><div class="bw-top"><div class="route-pill ' + r.op + '">' + r.key + '</div><div class="bw-dest">' + r.dest + '</div></div><div class="bw-bottom">' + bot + '</div></div>';
-      html += '<div class="bus-widget' + fl + '"><div class="bw-top"><div class="route-pill ' + r.op + '">' + r.key + '</div><div class="bw-dest">' + r.dest + '</div></div><div class="bw-bottom">' + bot + '</div></div>';
+  }
   document.getElementById("bus-grid").innerHTML = html;
 }
+
+
 function sortAndRender() {
   for (var i = 0; i < etaStore.length; i++) {
     var e = getAt(etaStore, i), arr = e.list.slice().sort(function(a, b) { return a.mins - b.mins; }), u = new Array();
