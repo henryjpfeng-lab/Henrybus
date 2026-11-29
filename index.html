@@ -68,11 +68,22 @@ function updateClocks() {
   document.getElementById("hk-date").textContent = "Hong Kong  •  " + getAt(daysLong, hk.getDay()) + ", " + getAt(monthsShort, hk.getMonth()) + " " + hk.getDate() + ", " + hk.getFullYear();
 }
 setInterval(updateClocks, 1000); updateClocks();
-function httpGet(u, cb) {
-  var x = new XMLHttpRequest(); x.open("GET", u, true);
-  x.onreadystatechange = function() { if (x.readyState === 4 && x.status === 200) { try { cb(JSON.parse(x.responseText)); } catch (e) {} } };
+function httpGet(u, cb, triedProxy) {
+  var x = new XMLHttpRequest();
+  var target = triedProxy ? ("https://" + "api.allorigins.win/raw?url=" + encodeURIComponent(u)) : u;
+  x.open("GET", target, true);
+  x.onreadystatechange = function() {
+    if (x.readyState === 4) {
+      if (x.status === 200) {
+        try { cb(JSON.parse(x.responseText)); } catch (e) {}
+      } else if (!triedProxy) {
+        httpGet(u, cb, true);
+      }
+    }
+  };
   x.send();
 }
+
 var W_URL = "https://" + "data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=en";
 var KMB_BASE = "https://" + "data.etabus.gov.hk/v1/transport/kmb/";
 var GMB_BASE = "https://" + "data.etagmb.gov.hk/";
