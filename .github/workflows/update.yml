@@ -30,7 +30,7 @@ jobs:
 
           out = {"kmb": [], "gmb28s": [], "gmb806": {}, "nlb": []}
           stops = get(f"{KMB}/stop").get("data", [])
-          kmb_ids = [s["stop"] for s in stops if "PA203" in s.get("name_en", "").upper()] or ["BFA3460955AC820C", "5889598629587A14"]
+          kmb_ids = [s["stop"] for s in stops if "PROVIDENCE BAY" in s.get("name_en", "").upper()] or ["BFA3460955AC820C", "5889598629587A14"]
           for sid in kmb_ids:
               out["kmb"].extend(get(f"{KMB}/stop-eta/{sid}").get("data", []))
 
