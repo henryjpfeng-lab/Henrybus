@@ -77,7 +77,6 @@ var W_URL = "https://" + "data.weather.gov.hk/weatherAPI/opendata/weather.php?da
 var KMB_BASE = "https://" + "data.etabus.gov.hk/v1/transport/kmb/";
 var GMB_BASE = "https://" + "data.etagmb.gov.hk/";
 var NLB_BASE = "https://" + "rt.data.gov.hk/v2/transport/nlb/stop.php?action=";
-
 function updateWeather() {
   httpGet(W_URL, function(d) {
     var st = null;
@@ -99,18 +98,8 @@ function updateWeather() {
   });
 }
 updateWeather(); setInterval(updateWeather, 900000);
-var kmbIds = new Array(), nlbId = null, gmbList = new Array();
-var routes = new Array({ key: "272X", op: "op-kmb", dest: "Mong Kok East" }, { key: "74D", op: "op-kmb", dest: "Kwun Tong Ferry" }, { key: "900", op: "op-kmb", dest: "Wan Chai" }, { key: "28S", op: "op-gmb", dest: "Sha Tin" }, { key: "B12", op: "op-nlb", dest: "Huanggang Port" }, { key: "806A", op: "op-gmb", dest: "Wan Tau Tong / ST" }, { key: "806B", op: "op-gmb", dest: "Wan Tau Tong / SM" }, { key: "806C", op: "op-gmb", dest: "Wan Tau Tong" });
-var etaStore = new Array({ key: "272X", list: new Array() }, { key: "74D", list: new Array() }, { key: "900", list: new Array() }, { key: "28S", list: new Array() }, { key: "B12", list: new Array() }, { key: "806A", list: new Array() }, { key: "806B", list: new Array() }, { key: "806C", list: new Array() });
-function getList(k) { for (var i = 0; i < etaStore.length; i++) { var e = getAt(etaStore, i); if (e.key === k) return e.list; } return new Array(); }
-function fmtClock(m) { var f = new Date(getHkDate().getTime() + m * 60000); return pad2(f.getHours()) + ":" + pad2(f.getMinutes()); }
-function parseIso(iso) { if (!iso) return null; var t = new Date(iso); if (isNaN(t.getTime())) return null; var diff = Math.round((t.getTime() - (new Date()).getTime()) / 60000); if (diff < -1) return null; var m = Math.max(0, diff); return { mins: m, clock: fmtClock(m) }; }
-function renderAll() {
-  var html = "";
-  for (var i = 0; i < routes.length; i++) {
-    var r = getAt(routes, i), l = getList(r.key), f = getAt(l, 0), s = getAt(l, 1), fl = (f && f.mins <= 10) ? " flashing-soon" : "";
-    var bot = !f ? '<div class="bw-off">No scheduled service</div>' : '<div><span class="bw-min">' + (f.mins === 0 ? "Arr" : f.mins) + '</span><span class="bw-unit">' + (f.mins === 0 ? "" : "min") + '</span><span class="bw-clock">' + f.clock + '</span></div>' + (s ? '<div class="bw-next">then ' + s.mins + 'm</div>' : '');
-    var routes = new Array(
+var kmbIds = new Array("BFA3460955AC820C", "5889598629587A14"), nlbId = null, gmbList = new Array();
+var routes = new Array(
   { key: "272X", op: "op-kmb", dest: "Mong Kok East" },
   { key: "74D",  op: "op-kmb", dest: "Kwun Tong Ferry" },
   { key: "900",  op: "op-kmb", dest: "Wan Chai" },
@@ -129,7 +118,7 @@ var etaStore = new Array(
   { key: "806A", list: new Array() },
   { key: "806B", list: new Array() },
   { key: "806C", list: new Array() }
- );
+);
 function getList(k) { for (var i = 0; i < etaStore.length; i++) { var e = getAt(etaStore, i); if (e.key === k) return e.list; } return new Array(); }
 function fmtClock(m) { var f = new Date(getHkDate().getTime() + m * 60000); return pad2(f.getHours()) + ":" + pad2(f.getMinutes()); }
 function parseIso(iso) { if (!iso) return null; var t = new Date(iso); if (isNaN(t.getTime())) return null; var diff = Math.round((t.getTime() - (new Date()).getTime()) / 60000); if (diff < -1) return null; var m = Math.max(0, diff); return { mins: m, clock: fmtClock(m) }; }
@@ -142,8 +131,6 @@ function renderAll() {
   }
   document.getElementById("bus-grid").innerHTML = html;
 }
-
-
 function sortAndRender() {
   for (var i = 0; i < etaStore.length; i++) {
     var e = getAt(etaStore, i), arr = e.list.slice().sort(function(a, b) { return a.mins - b.mins; }), u = new Array();
@@ -153,26 +140,18 @@ function sortAndRender() {
   renderAll(); var hk = getHkDate();
   document.getElementById("last-updated").textContent = "Updated " + pad2(hk.getHours()) + ":" + pad2(hk.getMinutes()) + ":" + pad2(hk.getSeconds());
 }
-
 function initStops() {
-  kmbIds = new Array("BFA3460955AC820C", "5889598629587A14");
   httpGet(KMB_BASE + "stop", function(j) {
     if (j.data) {
       var found = new Array();
-      for (var i = 0; i < j.data.length; i++) {
-        var s = getAt(j.data, i);
-        if (s.name_en && s.name_en.toUpperCase().indexOf("PA203") !== -1) found.push(s.stop);
-      }
+      for (var i = 0; i < j.data.length; i++) { var s = getAt(j.data, i); if (s.name_en && s.name_en.toUpperCase().indexOf("PA203") !== -1) found.push(s.stop); }
       if (found.length > 0) kmbIds = found;
     }
     updateETAs();
   });
   httpGet(NLB_BASE + "list&routeId=117", function(nj) {
     if (nj.stops) {
-      for (var i = 0; i < nj.stops.length; i++) {
-        var so = getAt(nj.stops, i);
-        if (so.stopName_e && so.stopName_e.toUpperCase().indexOf("PAK SHEK KOK") !== -1) { nlbId = so.stopId; break; }
-      }
+      for (var i = 0; i < nj.stops.length; i++) { var so = getAt(nj.stops, i); if (so.stopName_e && so.stopName_e.toUpperCase().indexOf("PAK SHEK KOK") !== -1) { nlbId = so.stopId; break; } }
     }
   });
   var codes = new Array("806A", "806B", "806C");
@@ -209,33 +188,22 @@ function updateETAs() {
   for (var i = 0; i < kmbIds.length; i++) {
     httpGet(KMB_BASE + "stop-eta/" + getAt(kmbIds, i), function(j) {
       if (j.data) {
-        for (var x = 0; x < j.data.length; x++) {
-          var it = getAt(j.data, x);
-          if ((it.route === "272X" || it.route === "74D" || it.route === "900") && it.eta) {
-            var o = parseIso(it.eta);
-            if (o) getList(it.route).push(o);
-          }
-        }
+        for (var x = 0; x < j.data.length; x++) { var it = getAt(j.data, x); if ((it.route === "272X" || it.route === "74D" || it.route === "900") && it.eta) { var o = parseIso(it.eta); if (o) getList(it.route).push(o); } }
         sortAndRender();
       }
     });
   }
   httpGet(GMB_BASE + "eta/route-stop/2010076/2", function(j28) {
     if (j28.data && j28.data.eta) {
-      for (var x = 0; x < j28.data.eta.length; x++) {
-        var it = getAt(j28.data.eta, x);
-        if (typeof it.diff === "number" && it.diff >= 0) getList("28S").push({ mins: it.diff, clock: fmtClock(it.diff) });
-      }
+      for (var x = 0; x < j28.data.eta.length; x++) { var it = getAt(j28.data.eta, x); if (typeof it.diff === "number" && it.diff >= 0) getList("28S").push({ mins: it.diff, clock: fmtClock(it.diff) }); }
       sortAndRender();
+    }
   });
   for (var k = 0; k < gmbList.length; k++) {
     (function(t) {
       httpGet(GMB_BASE + "eta/route-stop/" + t.rid + "/" + t.rseq + "/" + t.sseq, function(gj) {
         if (gj.data && gj.data.eta) {
-          for (var x = 0; x < gj.data.eta.length; x++) {
-            var it = getAt(gj.data.eta, x);
-            if (typeof it.diff === "number" && it.diff >= 0) getList(t.code).push({ mins: it.diff, clock: fmtClock(it.diff) });
-          }
+          for (var x = 0; x < gj.data.eta.length; x++) { var it = getAt(gj.data.eta, x); if (typeof it.diff === "number" && it.diff >= 0) getList(t.code).push({ mins: it.diff, clock: fmtClock(it.diff) }); }
           sortAndRender();
         }
       });
@@ -244,11 +212,7 @@ function updateETAs() {
   if (nlbId) {
     httpGet(NLB_BASE + "estimatedArrivals&routeId=117&stopId=" + nlbId + "&language=en", function(nj) {
       if (nj.estimatedArrivals) {
-        for (var x = 0; x < nj.estimatedArrivals.length; x++) {
-          var it = getAt(nj.estimatedArrivals, x);
-          var o = parseIso(it.estimatedArrivalTime);
-          if (o) getList("B12").push(o);
-        }
+        for (var x = 0; x < nj.estimatedArrivals.length; x++) { var it = getAt(nj.estimatedArrivals, x); var o = parseIso(it.estimatedArrivalTime); if (o) getList("B12").push(o); }
         sortAndRender();
       }
     });
@@ -256,7 +220,7 @@ function updateETAs() {
   sortAndRender();
 }
 renderAll(); initStops(); setTimeout(updateETAs, 1500); setInterval(updateETAs, 30000);
-  
 </script>
 </body>
 </html>
+
