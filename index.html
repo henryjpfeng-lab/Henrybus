@@ -5,33 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<title>Providence Bay iPad Mini Dashboard</title>
+<title>Providence Bay iPad Mini</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
-  html, body { background: #000000; color: #ffffff; height: 100%; width: 100%; overflow: hidden; }
+  html, body { background: #000; color: #fff; height: 100%; width: 100%; overflow: hidden; }
   body { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; padding: 12px; }
-
-  /* 1. TOP CLOCK WIDGET (25% SCREEN HEIGHT) */
   .clock-widget { width: 100%; height: 25vh; background: #1c1c1e; border: 1px solid #2c2c2e; border-radius: 20px; padding: 8px 14px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: center; justify-content: center; -webkit-align-items: center; align-items: center; margin-bottom: 10px; -webkit-flex-shrink: 0; flex-shrink: 0; }
   .hk-clock { font-size: 14vh; font-weight: 800; line-height: 0.95; letter-spacing: -2px; }
   .hk-clock .sec { font-size: 6vh; font-weight: 600; color: #98989d; }
   .hk-date-row { font-size: 1.05rem; font-weight: 600; color: #cbd5e1; margin-top: 6px; }
-
-  /* 2. iOS BLUE WEATHER WIDGET */
   .weather-widget { width: 100%; background: #1e3a8a; background: -webkit-linear-gradient(315deg, #1d4ed8 0%, #1e3a8a 65%, #172554 100%); background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 65%, #172554 100%); border: 1px solid #3b82f6; border-radius: 20px; padding: 10px 16px; margin-bottom: 10px; -webkit-flex-shrink: 0; flex-shrink: 0; }
   .weather-top { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: flex-start; align-items: flex-start; }
   .loc-name { font-size: 0.95rem; font-weight: 700; color: #dbeafe; }
   .curr-temp { font-size: 2.5rem; font-weight: 700; line-height: 1.05; }
   .weather-right-info { text-align: right; }
   .curr-meta { font-size: 0.88rem; color: #e0f2fe; font-weight: 500; margin-top: 2px; }
-  .warn-badge { display: inline-block; background: #dc2626; color: #ffffff; padding: 2px 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; margin-left: 4px; }
+  .warn-badge { display: inline-block; background: #dc2626; color: #fff; padding: 2px 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; margin-left: 4px; }
   .forecast-3day { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.25); display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; text-align: center; }
   .fc-day { width: 32%; background: rgba(255,255,255,0.14); border-radius: 12px; padding: 5px 6px; }
   .fc-name { font-size: 0.82rem; font-weight: 700; color: #bfdbfe; }
   .fc-temp { font-size: 0.95rem; font-weight: 700; margin: 2px 0; }
   .fc-desc { font-size: 0.72rem; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-  /* 3. EXPANDED BUS WIDGETS (FILLS REMAINING SCREEN) */
   .transit-section { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; min-height: 0; }
   .transit-header { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: center; align-items: center; padding: 0 4px 6px 4px; }
   .transit-title { font-size: 0.8rem; font-weight: 700; color: #98989d; text-transform: uppercase; letter-spacing: 0.8px; }
@@ -42,7 +36,7 @@
   @keyframes widgetPulse { 0%, 100% { border-color: #facc15; background-color: #1c1c1e; } 50% { border-color: #fde047; background-color: #332b00; } }
   .bus-widget.flashing-soon { border: 2px solid #facc15; -webkit-animation: widgetPulse 1.1s infinite ease-in-out; animation: widgetPulse 1.1s infinite ease-in-out; }
   .bw-top { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; }
-  .route-pill { padding: 3px 9px; border-radius: 8px; font-size: 1.1rem; font-weight: 800; color: #ffffff; }
+  .route-pill { padding: 3px 9px; border-radius: 8px; font-size: 1.1rem; font-weight: 800; color: #fff; }
   .op-kmb { background: #ff3b30; }
   .op-gmb { background: #34c759; color: #052e16; }
   .op-nlb { background: #ff9f0a; color: #451a03; }
@@ -56,22 +50,14 @@
 </style>
 </head>
 <body>
-
   <div class="clock-widget">
     <div class="hk-clock" id="hk-clock">--:--<span class="sec">--</span></div>
     <div class="hk-date-row" id="hk-date">Hong Kong • Providence Bay</div>
   </div>
-
   <div class="weather-widget">
     <div class="weather-top">
-      <div>
-        <div class="loc-name" id="hk-station">Hong Kong Science Park / Tai Po</div>
-        <div class="curr-temp" id="hk-temp">--°</div>
-      </div>
-      <div class="weather-right-info">
-        <div id="hk-warnings"></div>
-        <div class="curr-meta" id="hk-humidity">Humidity: --%</div>
-      </div>
+      <div><div class="loc-name" id="hk-station">Hong Kong Science Park / Tai Po</div><div class="curr-temp" id="hk-temp">--°</div></div>
+      <div class="weather-right-info"><div id="hk-warnings"></div><div class="curr-meta" id="hk-humidity">Humidity: --%</div></div>
     </div>
     <div class="forecast-3day" id="hk-forecast">
       <div class="fc-day"><div class="fc-name">Day 1</div><div class="fc-temp">--° / --°</div><div class="fc-desc">Loading...</div></div>
@@ -79,77 +65,97 @@
       <div class="fc-day"><div class="fc-name">Day 3</div><div class="fc-temp">--° / --°</div><div class="fc-desc">Loading...</div></div>
     </div>
   </div>
-
   <div class="transit-section">
-    <div class="transit-header">
-      <div class="transit-title">Live Departures • Flashes &le; 10 min</div>
-      <div class="update-time" id="last-updated">Updating...</div>
-    </div>
+    <div class="transit-header"><div class="transit-title">Live Departures • Flashes &le; 10 min</div><div class="update-time" id="last-updated">Updating...</div></div>
     <div class="bus-grid" id="bus-grid"></div>
   </div>
-
 <script>
-function getAt(arr, i) { return (arr && arr.length > i) ? arr.slice(i, i + 1).pop() : null; }
+function getAt(a, i) { return (a && a.length > i) ? a.slice(i, i + 1).pop() : null; }
 function pad2(n) { return n < 10 ? ("0" + n) : String(n); }
-
 var daysLong = new Array("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday");
 var monthsShort = new Array("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec");
-
-function getCityDate(offsetHours) {
-  var now = new Date();
-  var utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-  return new Date(utc + (3600000 * offsetHours));
-}
-
+function getHkDate() { var d = new Date(); return new Date(d.getTime() + (d.getTimezoneOffset() * 60000) + 28800000); }
 function updateClocks() {
-  var hk = getCityDate(8);
+  var hk = getHkDate();
   document.getElementById("hk-clock").innerHTML = pad2(hk.getHours()) + ":" + pad2(hk.getMinutes()) + '<span class="sec">:' + pad2(hk.getSeconds()) + "</span>";
   document.getElementById("hk-date").textContent = "Hong Kong  •  " + getAt(daysLong, hk.getDay()) + ", " + getAt(monthsShort, hk.getMonth()) + " " + hk.getDate() + ", " + hk.getFullYear();
 }
-setInterval(updateClocks, 1000);
-updateClocks();
-
-function httpGetJson(url, cb) {
-  var xhr = new XMLHttpRequest();
-  xhr.open("GET", url, true);
-  xhr.onreadystatechange = function() {
-    if (xhr.readyState === 4 && xhr.status === 200) {
-      try { cb(JSON.parse(xhr.responseText)); } catch (e) {}
-    }
-  };
-  xhr.send();
+setInterval(updateClocks, 1000); updateClocks();
+function httpGet(u, cb) {
+  var x = new XMLHttpRequest(); x.open("GET", u, true);
+  x.onreadystatechange = function() { if (x.readyState === 4 && x.status === 200) { try { cb(JSON.parse(x.responseText)); } catch (e) {} } };
+  x.send();
 }
-
 function updateWeather() {
-  httpGetJson("https://weather.gov.hk", function(d) {
+  httpGet("https://weather.gov.hk", function(d) {
     var st = null;
     if (d.temperature && d.temperature.data) {
       for (var i = 0; i < d.temperature.data.length; i++) {
-        var item = getAt(d.temperature.data, i);
-        if (item.place === "Pak Shek Kok") { st = item; break; }
-        if (item.place === "Tai Po") { st = item; }
+        var it = getAt(d.temperature.data, i);
+        if (it.place === "Pak Shek Kok") { st = it; break; }
+        if (it.place === "Tai Po") { st = it; }
       }
       if (!st) st = getAt(d.temperature.data, 0);
     }
-    if (st) {
-      document.getElementById("hk-temp").textContent = st.value + "°";
-      document.getElementById("hk-station").textContent = "Hong Kong • " + st.place;
-    }
+    if (st) { document.getElementById("hk-temp").textContent = st.value + "°"; document.getElementById("hk-station").textContent = "Hong Kong • " + st.place; }
     var hm = getAt(d.humidity && d.humidity.data, 0);
     if (hm) document.getElementById("hk-humidity").textContent = "Humidity " + hm.value + "%";
-    var wDiv = document.getElementById("hk-warnings");
-    wDiv.innerHTML = "";
+    var wDiv = document.getElementById("hk-warnings"); wDiv.innerHTML = "";
     if (d.warningMessage && d.warningMessage.length > 0) {
-      for (var w = 0; w < d.warningMessage.length; w++) {
-        var span = document.createElement("span");
-        span.className = "warn-badge";
-        span.textContent = getAt(d.warningMessage, w);
-        wDiv.appendChild(span);
-      }
+      for (var w = 0; w < d.warningMessage.length; w++) { var sp = document.createElement("span"); sp.className = "warn-badge"; sp.textContent = getAt(d.warningMessage, w); wDiv.appendChild(sp); }
     }
   });
-
-  httpGetJson("https://weather.gov.hk", function(fd) {
+  httpGet("https://weather.gov.hk", function(fd) {
     if (fd.weatherForecast && fd.weatherForecast.length >= 3) {
       var h = "";
-      for (var i = 0; i < 3; i++) {
+      for (var i = 0; i < 3; i++) { var day = getAt(fd.weatherForecast, i); h += '<div class="fc-day"><div class="fc-name">' + day.week.slice(0, 3) + '</div><div class="fc-temp">' + day.forecastMintemp.value + '° / ' + day.forecastMaxtemp.value + '°</div><div class="fc-desc">' + day.forecastWeather + '</div></div>'; }
+      document.getElementById("hk-forecast").innerHTML = h;
+    }
+  });
+}
+updateWeather(); setInterval(updateWeather, 900000);
+var kmbIds = new Array(), nlbId = null, gmbList = new Array();
+var routes = new Array({ key: "272X", op: "op-kmb", dest: "Mong Kok East" }, { key: "74D", op: "op-kmb", dest: "Kwun Tong Ferry" }, { key: "900", op: "op-kmb", dest: "Wan Chai" }, { key: "28S", op: "op-gmb", dest: "Sha Tin" }, { key: "B12", op: "op-nlb", dest: "Huanggang Port" }, { key: "806A", op: "op-gmb", dest: "Wan Tau Tong / ST" }, { key: "806B", op: "op-gmb", dest: "Wan Tau Tong / SM" }, { key: "806C", op: "op-gmb", dest: "Wan Tau Tong" });
+var etaStore = new Array({ key: "272X", list: new Array() }, { key: "74D", list: new Array() }, { key: "900", list: new Array() }, { key: "28S", list: new Array() }, { key: "B12", list: new Array() }, { key: "806A", list: new Array() }, { key: "806B", list: new Array() }, { key: "806C", list: new Array() });
+function getList(k) { for (var i = 0; i < etaStore.length; i++) { var e = getAt(etaStore, i); if (e.key === k) return e.list; } return new Array(); }
+function fmtClock(m) { var f = new Date(getHkDate().getTime() + m * 60000); return pad2(f.getHours()) + ":" + pad2(f.getMinutes()); }
+function parseIso(iso) { if (!iso) return null; var t = new Date(iso); if (isNaN(t.getTime())) return null; var diff = Math.round((t.getTime() - (new Date()).getTime()) / 60000); if (diff < -1) return null; var m = Math.max(0, diff); return { mins: m, clock: fmtClock(m) }; }
+function renderAll() {
+  var html = "";
+  for (var i = 0; i < routes.length; i++) {
+    var r = getAt(routes, i), l = getList(r.key), f = getAt(l, 0), s = getAt(l, 1), fl = (f && f.mins <= 10) ? " flashing-soon" : "";
+    var bot = !f ? '<div class="bw-off">No scheduled service</div>' : '<div><span class="bw-min">' + (f.mins === 0 ? "Arr" : f.mins) + '</span><span class="bw-unit">' + (f.mins === 0 ? "" : "min") + '</span><span class="bw-clock">' + f.clock + '</span></div>' + (s ? '<div class="bw-next">then ' + s.mins + 'm</div>' : '');
+    html += '<div class="bus-widget' + fl + '"><div class="bw-top"><div class="route-pill ' + r.op + '">' + r.key + '</div><div class="bw-dest">' + r.dest + '</div></div><div class="bw-bottom">' + bot + '</div></div>';
+  }
+  document.getElementById("bus-grid").innerHTML = html;
+}
+function sortAndRender() {
+  for (var i = 0; i < etaStore.length; i++) {
+    var e = getAt(etaStore, i), arr = e.list.slice().sort(function(a, b) { return a.mins - b.mins; }), u = new Array();
+    for (var j = 0; j < arr.length; j++) { var it = getAt(arr, j), dup = false; for (var k = 0; k < u.length; k++) { if (getAt(u, k).mins === it.mins) { dup = true; break; } } if (!dup) u.push(it); }
+    e.list = u;
+  }
+  renderAll(); var hk = getHkDate();
+  document.getElementById("last-updated").textContent = "Updated " + pad2(hk.getHours()) + ":" + pad2(hk.getMinutes()) + ":" + pad2(hk.getSeconds());
+}
+function initStops() {
+  httpGet("https://etabus.gov.hk", function(j) {
+    if (j.data) { for (var i = 0; i < j.data.length; i++) { var s = getAt(j.data, i); if (s.name_en && s.name_en.toUpperCase().indexOf("PA203") !== -1) kmbIds.push(s.stop); } }
+    if (kmbIds.length === 0) { httpGet("https://etabus.gov.hk", function(j2) { if (j2.data) { for (var k = 0; k < j2.data.length; k++) { var x = getAt(j2.data, k); if (String(x.seq) === "17") kmbIds.push(x.stop); } } updateETAs(); }); } else { updateETAs(); }
+  });
+  httpGet("https://data.gov.hk", function(nj) { if (nj.stops) { for (var i = 0; i < nj.stops.length; i++) { var so = getAt(nj.stops, i); if (so.stopName_e && so.stopName_e.toUpperCase().indexOf("PAK SHEK KOK") !== -1) { nlbId = so.stopId; break; } } } });
+  var codes = new Array("806A", "806B", "806C");
+  for (var c = 0; c < codes.length; c++) { (function(code) { httpGet("https://etagmb.gov.hk" + code, function(gj) { if (gj.data) { for (var j = 0; j < gj.data.length; j++) { (function(rid) { for (var seq = 1; seq <= 2; seq++) { (function(rseq) { httpGet("https://etagmb.gov.hk" + rid + "/" + rseq, function(sj) { if (sj.data && sj.data.route_stops) { for (var m = 0; m < sj.data.route_stops.length; m++) { var fs = getAt(sj.data.route_stops, m); if (fs.name_en && fs.name_en.toUpperCase().indexOf("PROVIDENCE BAY") !== -1) gmbList.push({ code: code, rid: rid, rseq: rseq, sseq: fs.stop_seq }); } } }); })(seq); } })(getAt(gj.data, j).route_id); } } }); })(getAt(codes, c)); }
+}
+function updateETAs() {
+  for (var r = 0; r < etaStore.length; r++) getAt(etaStore, r).list = new Array();
+  for (var i = 0; i < kmbIds.length; i++) { httpGet("https://etabus.gov.hk-eta/" + getAt(kmbIds, i), function(j) { if (j.data) { for (var x = 0; x < j.data.length; x++) { var it = getAt(j.data, x); if ((it.route === "272X" || it.route === "74D" || it.route === "900") && it.eta) { var o = parseIso(it.eta); if (o) getList(it.route).push(o); } } sortAndRender(); } }); }
+  httpGet("https://etagmb.gov.hk", function(j28) { if (j28.data && j28.data.eta) { for (var x = 0; x < j28.data.eta.length; x++) { var it = getAt(j28.data.eta, x); if (typeof it.diff === "number" && it.diff >= 0) getList("28S").push({ mins: it.diff, clock: fmtClock(it.diff) }); } sortAndRender(); } });
+  for (var k = 0; k < gmbList.length; k++) { (function(t) { httpGet("https://etagmb.gov.hk" + t.rid + "/" + t.rseq + "/" + t.sseq, function(gj) { if (gj.data && gj.data.eta) { for (var x = 0; x < gj.data.eta.length; x++) { var it = getAt(gj.data.eta, x); if (typeof it.diff === "number" && it.diff >= 0) getList(t.code).push({ mins: it.diff, clock: fmtClock(it.diff) }); } sortAndRender(); } }); })(getAt(gmbList, k)); }
+  if (nlbId) { httpGet("https://data.gov.hk" + nlbId + "&language=en", function(nj) { if (nj.estimatedArrivals) { for (var x = 0; x < nj.estimatedArrivals.length; x++) { var it = getAt(nj.estimatedArrivals, x); var o = parseIso(it.estimatedArrivalTime); if (o) getList("B12").push(o); } sortAndRender(); } }); }
+  sortAndRender();
+}
+renderAll(); initStops(); setTimeout(updateETAs, 2000); setInterval(updateETAs, 30000);
+</script>
+</body>
+</html>
