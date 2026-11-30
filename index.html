@@ -121,7 +121,8 @@ var etaStore = new Array(
 );
 function getList(k) { for (var i = 0; i < etaStore.length; i++) { var e = getAt(etaStore, i); if (e.key === k) return e.list; } return new Array(); }
 function fmtClock(m) { var f = new Date(getHkDate().getTime() + m * 60000); return pad2(f.getHours()) + ":" + pad2(f.getMinutes()); }
-function parseIso(iso) { if (!iso) return null; var s = String(iso).replace(" ", "T").replace(/([+-]\d{2}):(\d{2})$/, "$1$2"); if (s.indexOf("+") === -1 && s.indexOf("Z") === -1) s += "+0800"; var t = new Date(s); if (isNaN(t.getTime())) return null; var diff = Math.round((t.getTime() - (new Date()).getTime()) / 60000); if (diff < -1) return null; var m = Math.max(0, diff); return { mins: m, clock: fmtClock(m) }; }
+function parseIso(iso) { if (!iso) return null; var m = String(iso).match(/(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2}):(\d{2})/); if (!m) return null; var utc = Date.UTC(Number(getAt(m, 1)), Number(getAt(m, 2)) - 1, Number(getAt(m, 3)), Number(getAt(m, 4)) - 8, Number(getAt(m, 5)), Number(getAt(m, 6))); var diff = Math.round((utc - (new Date()).getTime()) / 60000); if (diff < -1) return null; var mins = Math.max(0, diff); return { mins: mins, clock: fmtClock(mins) }; }
+
 function renderAll() {
   var html = "";
   for (var i = 0; i < routes.length; i++) {
@@ -153,10 +154,11 @@ function updateETAs() {
         }
       }
     }
-    if (d.gmb28s) {
+       if (d.gmb28s) {
       for (var x = 0; x < d.gmb28s.length; x++) {
-        var it = getAt(d.gmb28s, x);
-        if (typeof it.diff === "number" && it.diff >= 0) getList("28S").push({ mins: it.diff, clock: fmtClock(it.diff) });
+        var it = getAt(d.gmb28s, x), o = parseIso(it.timestamp);
+        if (o) getList("28S").push(o);
+        else if (typeof it.diff === "number" && it.diff >= 0) getList("28S").push({ mins: it.diff, clock: fmtClock(it.diff) });
       }
     }
     if (d.gmb806) {
@@ -165,12 +167,14 @@ function updateETAs() {
         var code = getAt(codes, c), arr = d.gmb806[code];
         if (arr) {
           for (var x = 0; x < arr.length; x++) {
-            var it = getAt(arr, x);
-            if (typeof it.diff === "number" && it.diff >= 0) getList(code).push({ mins: it.diff, clock: fmtClock(it.diff) });
+            var it = getAt(arr, x), o = parseIso(it.timestamp);
+            if (o) getList(code).push(o);
+            else if (typeof it.diff === "number" && it.diff >= 0) getList(code).push({ mins: it.diff, clock: fmtClock(it.diff) });
           }
         }
       }
     }
+ 
     if (d.nlb) {
       for (var x = 0; x < d.nlb.length; x++) {
         var it = getAt(d.nlb, x);
