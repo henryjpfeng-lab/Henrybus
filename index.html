@@ -121,7 +121,7 @@ var etaStore = new Array(
 );
 function getList(k) { for (var i = 0; i < etaStore.length; i++) { var e = getAt(etaStore, i); if (e.key === k) return e.list; } return new Array(); }
 function fmtClock(m) { var f = new Date(getHkDate().getTime() + m * 60000); return pad2(f.getHours()) + ":" + pad2(f.getMinutes()); }
-function parseIso(iso) { if (!iso) return null; var s = String(iso).replace(/([+-]\d{2}):(\d{2})$/, "$1$2"); var t = new Date(s); if (isNaN(t.getTime())) return null; var diff = Math.round((t.getTime() - (new Date()).getTime()) / 60000); if (diff < -1) return null; var m = Math.max(0, diff); return { mins: m, clock: fmtClock(m) }; }
+function parseIso(iso) { if (!iso) return null; var s = String(iso).replace(" ", "T").replace(/([+-]\d{2}):(\d{2})$/, "$1$2"); if (s.indexOf("+") === -1 && s.indexOf("Z") === -1) s += "+0800"; var t = new Date(s); if (isNaN(t.getTime())) return null; var diff = Math.round((t.getTime() - (new Date()).getTime()) / 60000); if (diff < -1) return null; var m = Math.max(0, diff); return { mins: m, clock: fmtClock(m) }; }
 function renderAll() {
   var html = "";
   for (var i = 0; i < routes.length; i++) {
@@ -142,7 +142,7 @@ function sortAndRender() {
 }
 function initStops() { updateETAs(); }
 function updateETAs() {
-  httpGet("eta.json?t=" + (new Date()).getTime(), function(d) {
+   httpGet("https://" + "henryjpfeng-lab.github.io/Henrybus/eta.json?t=" + (new Date()).getTime(), function(d) { 
     for (var r = 0; r < etaStore.length; r++) getAt(etaStore, r).list = new Array();
     if (d.kmb) {
       for (var x = 0; x < d.kmb.length; x++) {
