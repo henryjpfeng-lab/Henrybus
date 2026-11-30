@@ -44,8 +44,8 @@ jobs:
                   for seq in range(1, 3):
                       for st in get(f"{GMB}/route-stop/{rid}/{seq}").get("data", {}).get("route_stops", []):
                               if any(k in st.get("name_en", "").upper() for k in ["PROVIDENCE BAY", "FO CHUN ROAD", "CHONG SAN ROAD", "PAK SHEK KOK"]):
-                              etas = get(f"{GMB}/eta/route-stop/{rid}/{seq}/{st['stop_seq']}").get("data", {}).get("eta", [])
-                              out["gmb806"][code].extend(etas)
+                                  etas = get(f"{GMB}/eta/route-stop/{rid}/{seq}/{st['stop_seq']}").get("data", {}).get("eta", [])
+                                  out["gmb806"][code].extend(etas)
 
           nlb_stops = get(f"{NLB}?action=list&routeId=117").get("stops", [])
           nlb_id = next((s["stopId"] for s in nlb_stops if "PAK SHEK KOK" in s.get("stopName_e", "").upper()), None)
