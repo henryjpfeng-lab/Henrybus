@@ -229,6 +229,20 @@ function updateETAs() {
       sortAndRender();
     });
   }
+   for (var st9 = 1; st9 <= 2; st9++) {
+    httpGet(KMB + "/route-eta/900/" + st9, function(d) {
+      if (!d || !d.data) return;
+      for (var x = 0; x < d.data.length; x++) {
+        var it = getAt(d.data, x);
+        if (it.dir === "O" && (it.seq === 2 || it.seq === 3) && it.eta) {
+          var o = parseIso(it.eta);
+          if (o) getList("900").push(o);
+        }
+      }
+      sortAndRender();
+    });
+  }
+
   for (var s28 = 1; s28 <= 2; s28++) {
     httpGet(GMB + "/eta/route-stop/2010076/" + s28 + "/2", function(d) {
       if (!d || !d.data || !d.data.eta) return;
