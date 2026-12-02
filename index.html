@@ -147,7 +147,7 @@ function sortAndRender() {
 var KMB = "https://" + "data.etabus.gov.hk/v1/transport/kmb";
 var GMB = "https://" + "data.etagmb.gov.hk";
 var NLB = "https://" + "rt.data.gov.hk/v2/transport/nlb/stop.php";
-var kmbStops = new Array();
+var kmbStops = new Array("BFA3460955AC820C", "5889598629587A14");
 var gmb806Stops = new Array();
 var nlbStopId = null;
 
@@ -156,26 +156,22 @@ function addKmbStop(sid) {
 }
 
 function initStops() {
-  var kRoutes = new Array("272X", "74D", "900");
-  var kDirs = new Array("outbound", "inbound");
-  for (var r = 0; r < kRoutes.length; r++) {
-    for (var d = 0; d < kDirs.length; d++) {
-      httpGet(KMB + "/route-stop/" + getAt(kRoutes, r) + "/" + getAt(kDirs, d) + "/1", function(res) {
-        if (!res || !res.data) return;
-        for (var i = 0; i < res.data.length; i++) {
-          var sid = getAt(res.data, i).stop;
-          httpGet(KMB + "/stop/" + sid, function(sd) {
-            if (!sd || !sd.data) return;
-            var nm = (sd.data.name_en || "").toUpperCase();
-            if (nm.indexOf("PROVIDENCE BAY") !== -1 || nm.indexOf("PA150") !== -1 || nm.indexOf("PA203") !== -1) {
-              addKmbStop(sd.data.stop);
-              updateETAs();
-            }
-          });
-        }
-      });
+  httpGet(KMB + "/route-stop/900/outbound/1", function(res) {
+    if (!res || !res.data) return;
+    for (var i = 0; i < res.data.length; i++) {
+      var sid = getAt(res.data, i).stop;
+      if (i < 6) {
+        httpGet(KMB + "/stop/" + sid, function(sd) {
+          if (!sd || !sd.data) return;
+          var nm = (sd.data.name_en || "").toUpperCase();
+          if (nm.indexOf("PROVIDENCE BAY") !== -1 || nm.indexOf("PA150") !== -1 || nm.indexOf("PA203") !== -1) {
+            addKmbStop(sd.data.stop);
+            updateETAs();
+          }
+        });
+      }
     }
-  }
+  });
   var codes = new Array("806A", "806B", "806C");
   for (var c = 0; c < codes.length; c++) {
     (function(code) {
@@ -209,7 +205,6 @@ function initStops() {
     }
   });
 }
-
 function updateETAs() {
   for (var r = 0; r < etaStore.length; r++) getAt(etaStore, r).list = new Array();
   for (var i = 0; i < kmbStops.length; i++) {
