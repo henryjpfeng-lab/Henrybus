@@ -156,23 +156,30 @@ function addKmbStop(sid) {
 }
 
 function initStops() {
-  var kRoutes = new Array("900", "272X");
+  var kRoutes = new Array("900", "272X", "74D");
+  var kDirs = new Array("outbound", "inbound");
   for (var r = 0; r < kRoutes.length; r++) {
-    httpGet(KMB + "/route-stop/" + getAt(kRoutes, r) + "/outbound/1", function(res) {
-      if (!res || !res.data) return;
-      for (var i = 0; i < res.data.length; i++) {
-        var sid = getAt(res.data, i).stop;
-        httpGet(KMB + "/stop/" + sid, function(sd) {
-          if (!sd || !sd.data) return;
-          var nm = (sd.data.name_en || "").toUpperCase();
-          if (nm.indexOf("PROVIDENCE BAY") !== -1 || nm.indexOf("PA150") !== -1 || nm.indexOf("PA203") !== -1) {
-            addKmbStop(sd.data.stop);
-            updateETAs();
+    for (var d = 0; d < kDirs.length; d++) {
+      httpGet(KMB + "/route-stop/" + getAt(kRoutes, r) + "/" + getAt(kDirs, d) + "/1", function(res) {
+        if (!res || !res.data) return;
+        for (var i = 0; i < res.data.length; i++) {
+          var sid = getAt(res.data, i).stop;
+          if (i < 8) {
+            httpGet(KMB + "/stop/" + sid, function(sd) {
+              if (!sd || !sd.data) return;
+              var nm = (sd.data.name_en || "").toUpperCase();
+              if (nm.indexOf("PROVIDENCE BAY") !== -1 || nm.indexOf("PA150") !== -1 || nm.indexOf("PA203") !== -1 || nm.indexOf("PAK SHEK KOK") !== -1) {
+                addKmbStop(sd.data.stop);
+                updateETAs();
+              }
+            });
           }
-        });
-      }
-    });
+        }
+      });
+    }
   }
+
+
 
   var codes = new Array("806A", "806B", "806C");
   for (var c = 0; c < codes.length; c++) {
