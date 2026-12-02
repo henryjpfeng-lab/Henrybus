@@ -156,11 +156,12 @@ function addKmbStop(sid) {
 }
 
 function initStops() {
-  httpGet(KMB + "/route-stop/900/outbound/1", function(res) {
-    if (!res || !res.data) return;
-    for (var i = 0; i < res.data.length; i++) {
-      var sid = getAt(res.data, i).stop;
-      if (i < 6) {
+  var kRoutes = new Array("900", "272X");
+  for (var r = 0; r < kRoutes.length; r++) {
+    httpGet(KMB + "/route-stop/" + getAt(kRoutes, r) + "/outbound/1", function(res) {
+      if (!res || !res.data) return;
+      for (var i = 0; i < res.data.length; i++) {
+        var sid = getAt(res.data, i).stop;
         httpGet(KMB + "/stop/" + sid, function(sd) {
           if (!sd || !sd.data) return;
           var nm = (sd.data.name_en || "").toUpperCase();
@@ -170,8 +171,9 @@ function initStops() {
           }
         });
       }
-    }
-  });
+    });
+  }
+
   var codes = new Array("806A", "806B", "806C");
   for (var c = 0; c < codes.length; c++) {
     (function(code) {
