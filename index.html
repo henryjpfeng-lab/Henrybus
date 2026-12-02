@@ -68,11 +68,14 @@ function updateClocks() {
   document.getElementById("hk-date").textContent = "Hong Kong  •  " + getAt(daysLong, hk.getDay()) + ", " + getAt(monthsShort, hk.getMonth()) + " " + hk.getDate() + ", " + hk.getFullYear();
 }
 setInterval(updateClocks, 1000); updateClocks();
+var PROXY = "https://" + "summer-block-60e9.henryjpfeng.workers.dev/?url=";
 function httpGet(u, cb) {
-  var x = new XMLHttpRequest(); x.open("GET", u, true);
+  var target = (u.indexOf("weather.gov.hk") !== -1) ? u : (PROXY + encodeURIComponent(u));
+  var x = new XMLHttpRequest(); x.open("GET", target, true);
   x.onreadystatechange = function() { if (x.readyState === 4 && x.status === 200) { try { cb(JSON.parse(x.responseText)); } catch (e) {} } };
   x.send();
 }
+
 var W_URL = "https://" + "data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=en";
 var KMB_BASE = "https://" + "data.etabus.gov.hk/v1/transport/kmb/";
 var GMB_BASE = "https://" + "data.etagmb.gov.hk/";
@@ -141,52 +144,104 @@ function sortAndRender() {
   renderAll(); var hk = getHkDate();
   document.getElementById("last-updated").textContent = "Updated " + pad2(hk.getHours()) + ":" + pad2(hk.getMinutes()) + ":" + pad2(hk.getSeconds());
 }
-function initStops() { updateETAs(); }
+var KMB = "https://" + "data.etabus.gov.hk/v1/transport/kmb";
+var GMB = "https://" + "data.etagmb.gov.hk";
+var NLB = "https://" + "rt.data.gov.hk/v2/transport/nlb/stop.php";
+var kmbStops = new Array("BFA3460955AC820C", "5889598629587A14");
+var gmb806Stops = new Array();
+var nlbStopId = null;
+
+function initStops() {
+  httpGet(KMB + "/stop", function(d) {
+    if (!d || !d.data) return;
+    for (var i = 0; i < d.data.length; i++) {
+      var s = getAt(d.data, i), nm = (s.name_en || "").toUpperCase();
+      if ((nm.indexOf("PA150") !== -1 || nm.indexOf("PA203") !== -1) && kmbStops.indexOf(s.stop) === -1) kmbStops.push(s.stop);
+    }
+  });
+  var codes = new Array("806A", "806B", "806C");
+  for (var c = 0; c < codes.length; c++) {
+    (function(code) {
+      httpGet(GMB + "/route/NT/" + code, function(d) {
+        if (!d || !d.data) return;
+        for (var r = 0; r < d.data.length; r++) {
+          var rid = getAt(d.data, r).route_id;
+          for (var seq = 1; seq <= 2; seq++) {
+            (function(rid2, seq2) {
+              httpGet(GMB + "/route-stop/" + rid2 + "/" + seq2, function(sd) {
+                if (!sd || !sd.data || !sd.data.route_stops) return;
+                for (var k = 0; k < sd.data.route_stops.length; k++) {
+                  var st = getAt(sd.data.route_stops, k), nm = (st.name_en || "").toUpperCase();
+                  if (nm.indexOf("PROVIDENCE BAY") !== -1 || nm.indexOf("FO CHUN ROAD") !== -1 || nm.indexOf("CHONG SAN ROAD") !== -1 || nm.indexOf("PAK SHEK KOK") !== -1) {
+                    gmb806Stops.push({ code: code, rid: rid2, seq: seq2, stopSeq: st.stop_seq });
+                  }
+                }
+              });
+            })(rid, seq);
+          }
+        }
+      });
+    })(getAt(codes, c));
+  }
+  httpGet(NLB + "?action=list&routeId=117", function(d) {
+    if (!d || !d.stops) return;
+    for (var i = 0; i < d.stops.length; i++) {
+      var st = getAt(d.stops, i);
+      if ((st.stopName_e || "").toUpperCase().indexOf("PAK SHEK KOK") !== -1) { nlbStopId = st.stopId; break; }
+    }
+  });
+}
+
 function updateETAs() {
-   httpGet("https://" + "henryjpfeng-lab.github.io/Henrybus/eta.json?t=" + (new Date()).getTime(), function(d) { 
-    for (var r = 0; r < etaStore.length; r++) getAt(etaStore, r).list = new Array();
-    if (d.kmb) {
-      for (var x = 0; x < d.kmb.length; x++) {
-        var it = getAt(d.kmb, x);
+  for (var r = 0; r < etaStore.length; r++) getAt(etaStore, r).list = new Array();
+  for (var i = 0; i < kmbStops.length; i++) {
+    httpGet(KMB + "/stop-eta/" + getAt(kmbStops, i), function(d) {
+      if (!d || !d.data) return;
+      for (var x = 0; x < d.data.length; x++) {
+        var it = getAt(d.data, x);
         if ((it.route === "272X" || it.route === "74D" || it.route === "900") && it.eta) {
           var o = parseIso(it.eta);
           if (o) getList(it.route).push(o);
         }
       }
-    }
-       if (d.gmb28s) {
-      for (var x = 0; x < d.gmb28s.length; x++) {
-        var it = getAt(d.gmb28s, x), o = parseIso(it.timestamp);
+      sortAndRender();
+    });
+  }
+  for (var s28 = 1; s28 <= 2; s28++) {
+    httpGet(GMB + "/eta/route-stop/2010076/" + s28 + "/2", function(d) {
+      if (!d || !d.data || !d.data.eta) return;
+      for (var x = 0; x < d.data.eta.length; x++) {
+        var it = getAt(d.data.eta, x), o = parseIso(it.timestamp);
         if (o) getList("28S").push(o);
         else if (typeof it.diff === "number" && it.diff >= 0) getList("28S").push({ mins: it.diff, clock: fmtClock(it.diff) });
       }
-    }
-    if (d.gmb806) {
-      var codes = new Array("806A", "806B", "806C");
-      for (var c = 0; c < codes.length; c++) {
-        var code = getAt(codes, c), arr = d.gmb806[code];
-        if (arr) {
-          for (var x = 0; x < arr.length; x++) {
-            var it = getAt(arr, x), o = parseIso(it.timestamp);
-            if (o) getList(code).push(o);
-            else if (typeof it.diff === "number" && it.diff >= 0) getList(code).push({ mins: it.diff, clock: fmtClock(it.diff) });
-          }
+      sortAndRender();
+    });
+  }
+  for (var j = 0; j < gmb806Stops.length; j++) {
+    (function(entry) {
+      httpGet(GMB + "/eta/route-stop/" + entry.rid + "/" + entry.seq + "/" + entry.stopSeq, function(d) {
+        if (!d || !d.data || !d.data.eta) return;
+        for (var x = 0; x < d.data.eta.length; x++) {
+          var it = getAt(d.data.eta, x), o = parseIso(it.timestamp);
+          if (o) getList(entry.code).push(o);
+          else if (typeof it.diff === "number" && it.diff >= 0) getList(entry.code).push({ mins: it.diff, clock: fmtClock(it.diff) });
         }
-      }
-    }
- 
-    if (d.nlb) {
-      for (var x = 0; x < d.nlb.length; x++) {
-        var it = getAt(d.nlb, x);
-        var o = parseIso(it.estimatedArrivalTime);
+        sortAndRender();
+      });
+    })(getAt(gmb806Stops, j));
+  }
+  if (nlbStopId) {
+    httpGet(NLB + "?action=estimatedArrivals&routeId=117&stopId=" + nlbStopId + "&language=en", function(d) {
+      if (!d || !d.estimatedArrivals) return;
+      for (var x = 0; x < d.estimatedArrivals.length; x++) {
+        var it = getAt(d.estimatedArrivals, x), o = parseIso(it.estimatedArrivalTime);
         if (o) getList("B12").push(o);
       }
-    }
-    sortAndRender();
-  });
+      sortAndRender();
+    });
+  }
 }
-renderAll(); initStops(); setInterval(updateETAs, 30000);
-</script>
-</body>
-</html>
 
+renderAll(); initStops(); setTimeout(updateETAs, 2000); setInterval(updateETAs, 30000);
+</script></body></html>
